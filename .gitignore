@@ -1,0 +1,18 @@
+# Data siswa & hasil ujian (data pribadi + PIN admin) - jangan diunggah
+pylab/data/siswa.json
+pylab/data/pylab.db
+pylab/data/pylab.db-wal
+pylab/data/pylab.db-shm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Lain-lain
+.claude/
+*.log
+.vercel/
+.env
+.env.*
