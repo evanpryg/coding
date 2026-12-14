@@ -16,3 +16,6 @@ venv/
 .vercel/
 .env
 .env.*
+
+# versi online: data uji lokal & file lingkungan
+pylab-online/.dev/

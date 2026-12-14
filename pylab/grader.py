@@ -340,9 +340,12 @@ def run_with_test_data(code, hints, job_assign=None, timeout=10):
         flags = 0
         if os.name == "nt":
             flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
+        # Lingkungan bersih: kode siswa tidak boleh bisa membaca variabel lingkungan (mis. kunci database di server online)
+        keep = ("PATH", "SYSTEMROOT", "SystemRoot", "WINDIR", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL")
+        env = {k: os.environ[k] for k in keep if k in os.environ}
         proc = subprocess.Popen([sys.executable, "-I", "-u", SANDBOX, "grade", work], cwd=work,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                creationflags=flags)
+                                creationflags=flags, env=env)
         if job_assign:
             job_assign(proc)
         timed_out = False
